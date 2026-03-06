@@ -1,0 +1,11 @@
+apiVersion: constraints.gatekeeper.sh/v1beta1
+kind: K8sContainerLimits
+metadata:
+  name: enforce-finops-memory-limit
+spec:
+  match:
+    kinds:
+      - apiGroups: [""]
+        kinds: ["Pod"]
+    # Principal Best Practice: Never block system namespaces
+    excludedNamespaces: ["kube-system", "gatekeeper-system"]

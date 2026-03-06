@@ -1,0 +1,32 @@
+apiVersion: templates.gatekeeper.sh/v1
+kind: ConstraintTemplate
+metadata:
+  name: k8scontainerlimits
+  annotations:
+    description: "Requires all containers to have a memory limit, and ensures it does not exceed 4Gi."
+spec:
+  crd:
+    spec:
+      names:
+        kind: K8sContainerLimits
+  targets:
+    - target: admission.k8s.gatekeeper.sh
+      rego: |
+        package k8scontainerlimits
+        import rego.v1
+
+        violation contains {"msg": msg} if {
+            container := input.review.object.spec.containers[_]
+            not container.resources.limits.memory
+            msg := sprintf("Container '%v' must have a memory limit specified. Cloud waste is not permitted.", [container.name])
+        }
+
+        violation contains {"msg": msg} if {
+            container := input.review.object.spec.containers[_]
+            memory_limit := container.resources.limits.memory
+            
+            endswith(memory_limit, "Gi")
+            to_number(replace(memory_limit, "Gi", "")) > 4
+            
+            msg := sprintf("Container '%v' requested %v. This exceeds the FinOps maximum limit of 4Gi.", [container.name, memory_limit])
+        }
