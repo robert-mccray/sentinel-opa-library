@@ -1,0 +1,1 @@
+![OPA Validation](https://github.com/robert-mccray/sentinel-opa-library/actions/workflows/opa-test.yaml/badge.svg)

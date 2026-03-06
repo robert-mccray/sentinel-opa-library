@@ -1,0 +1,29 @@
+name: OPA Policy Validation
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test-policies:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup OPA
+        uses: open-policy-agent/setup-opa@v2
+        with:
+          version: latest
+
+      - name: Run OPA Tests
+        run: |
+          # We only target the policies folder to avoid node_modules errors
+          opa test ./policies -v
+
+      - name: Check Rego Formatting
+        run: |
+          # Principal move: ensure code style is consistent
+          opa fmt -d ./policies

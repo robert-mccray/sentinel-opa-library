@@ -1,3 +1,31 @@
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# IDEs and Editors
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OPA/Testing Artifacts
+coverage.json
+coverage.html
+.opa/
+
+# Terraform (if you later add IaC to provision Gatekeeper)
+.terraform/
+*.tfstate
+*.tfstate.backup
+.terraform.tfstate.lock.info
+
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[cod]
