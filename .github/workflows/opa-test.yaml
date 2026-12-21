@@ -21,7 +21,7 @@ jobs:
       - name: Run OPA Tests
         run: |
           # We only target the policies folder to avoid node_modules errors
-          opa test ./policies -v
+          opa test $(find policies -name '*.rego' -type f) -v
 
       - name: Check Rego Formatting
         run: |
