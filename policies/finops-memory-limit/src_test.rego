@@ -36,3 +36,12 @@ test_excessive_memory_limit_fails if {
         }
     }
 }
+test_excessive_mib_denied if {
+    count(violation) == 1 with input as {"review": {"object": {"spec": {"containers": [{"name":"api", "resources":{"limits":{"memory":"4097Mi"}}}]}}}}
+}
+test_exact_boundary_allowed if {
+    count(violation) == 0 with input as {"review": {"object": {"spec": {"containers": [{"name":"api", "resources":{"limits":{"memory":"4096Mi"}}}]}}}}
+}
+test_unsupported_quantity_denied if {
+    count(violation) == 1 with input as {"review": {"object": {"spec": {"containers": [{"name":"api", "resources":{"limits":{"memory":"999G"}}}]}}}}
+}
