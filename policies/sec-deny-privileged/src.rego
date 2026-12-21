@@ -1,8 +1,12 @@
 package k8sdenyprivileged
 import rego.v1
 
+containers contains c if { c := input.review.object.spec.containers[_] }
+containers contains c if { c := input.review.object.spec.initContainers[_] }
+containers contains c if { c := input.review.object.spec.ephemeralContainers[_] }
+
 violation contains {"msg": msg} if {
-    container := input.review.object.spec.containers[_]
+    container := containers[_]
     container.securityContext.privileged == true
-    msg := sprintf("Security Violation: Container '%v' is requesting privileged root access. This violates enterprise zero-trust policies.", [container.name])
+    msg := sprintf("Container '%v' requests privileged execution.", [container.name])
 }
